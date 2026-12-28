@@ -110,7 +110,7 @@ public class Config {
         gui_cloudBorder = true;
         gui_reverseNames = false;
         gui_avatarCircleType = 100;
-        network_mode = 5;
+        network_mode = 4;
         gui_disableDimm = false;
         debug_drawFPS = false;
         debug_drawEmojiRed = false;
@@ -337,8 +337,8 @@ public class Config {
             gui_cloudBorder = object.optBoolean("gui_cloudBorder", true);
             gui_reverseNames = object.optBoolean("gui_reverseNames", false);
             gui_avatarCircleType = object.optInt("gui_avatarCircleType", 100);
-            network_mode = object.optInt("network_mode", 5);
-            if (network_mode == 0) network_mode = 5;
+            network_mode = object.optInt("network_mode", 4);
+            if (network_mode == 0) network_mode = 4;
             gui_disableDimm = object.optBoolean("gui_disableDimm", false);
             debug_drawFPS = object.optBoolean("debug_drawFPS", false);
             debug_drawEmojiRed = object.optBoolean("debug_drawEmojiRed", false);
@@ -427,19 +427,19 @@ public class Config {
                 VKConstants.proxyUrl = null;
                 break;
             case 3:
-                VKConstants.apiUrl = "http://openvk.xyz/";
-                VKConstants.oauthUrl = "http://openvk.xyz/";
+                VKConstants.apiUrl = "http://api.openvk.org/";
+                VKConstants.oauthUrl = "http://api.openvk.org/";
                 VKConstants.proxyUrl = null;
                 break;
             case 4:
-                VKConstants.apiUrl = "https://openvk.uk/";
-                VKConstants.oauthUrl = "https://openvk.uk/";
+                VKConstants.apiUrl = "https://api.openvk.org/";
+                VKConstants.oauthUrl = "https://api.openvk.org/";
                 VKConstants.proxyUrl = null;
                 break;
             case 5:
                 VKConstants.apiUrl = "https://api.vk.com/";
                 VKConstants.oauthUrl = "https://oauth.vk.com/";
-                VKConstants.proxyUrl = "http://vk4me.crx.moe/proxy.php";
+                VKConstants.proxyUrl = null;
                 break;
             case 6:
                 VKConstants.apiUrl = "https://api.vk.com/";
