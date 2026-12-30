@@ -538,3 +538,7 @@ action.playAudio=Воспроизвести
 action.goToPlayer=Открыть плеер
 element.loginWithToken=Поле логина как токен
 element.loginTokenFile=Войти с токен файлом
+action.writePost=Написать запись
+action.publish=Опубликовать
+element.postText=Текст записи
+error.postFailed=Не удалось опубликовать запись.

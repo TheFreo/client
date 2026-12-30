@@ -21,6 +21,7 @@ import ru.curoviyxru.phoenix.ui.PaneItem;
 import ru.curoviyxru.phoenix.ui.PostFooter;
 import ru.curoviyxru.phoenix.ui.PopupButton;
 import ru.curoviyxru.phoenix.ui.SuperString;
+import ru.curoviyxru.j2vk.VKConstants;
 
 
 /**
@@ -45,6 +46,13 @@ public class NewsfeedContent extends ScrollContent implements PostContent {
                 refresh();
             }
         }.setIcon("new/newspaper-variant.rle"), 0);
+        
+        rightSoft.insert(new PopupButton(Localization.get("action.writePost")) {
+            public void actionPerformed() {
+                AppCanvas.instance.closePopup();
+                WallPostWindow.show(VKConstants.account.getId(), NewsfeedContent.this);
+            }
+        }.setIcon("new/send.rle"), 1);
     }
 
     public void process() {

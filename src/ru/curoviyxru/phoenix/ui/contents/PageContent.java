@@ -49,8 +49,29 @@ public class PageContent extends ScrollContent implements PostContent {
                 AppCanvas.instance.goTo(ImageViewer.instance.setPhoto(page.isGroup ? page.asGroup().crop_photo : page.asUser().crop_photo, null, null).parent(PageContent.this));
             }
         }.setIcon("new/account.rle"));
+        
+        if (canShowWall()) {
+            rightSoft.insert(new PopupButton(Localization.get("action.writePost")) {
+                public void actionPerformed() {
+                    AppCanvas.instance.closePopup();
+                    WallPostWindow.show(page.getId(), PageContent.this);
+                }
+            }.setIcon("new/send.rle"), 0);
+        }
+        
         setTitle("@" + page.getNickname());
         load();
+        
+    }
+    
+    private boolean canShowWall() {
+        if (page.isGroup) {
+            Group g = page.asGroup();
+            return VKObject.isEmpty(g.deactivated) && !g.blacklisted
+                    && (g.is_member || g.is_closed == Group.OPENED);
+        }
+        User u = page.asUser();
+        return VKObject.isEmpty(u.deactivated) && !u.blacklisted;
     }
     
     public Content removeAll() {

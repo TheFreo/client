@@ -538,3 +538,7 @@ action.playAudio=Play
 action.goToPlayer=Go to player
 element.loginWithToken=Login field as token
 element.loginTokenFile=Login with token file
+action.writePost=Write a post
+action.publish=Publish
+element.postText=Post text
+error.postFailed=Could not publish the post.
