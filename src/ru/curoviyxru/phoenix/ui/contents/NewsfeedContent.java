@@ -7,6 +7,7 @@ import ru.curoviyxru.j2vk.api.objects.attachments.Post;
 import ru.curoviyxru.j2vk.api.objects.attachments.ImageAttachment;
 import ru.curoviyxru.j2vk.api.objects.attachments.Photo;
 import ru.curoviyxru.j2vk.api.requests.newsfeed.NewsfeedGet;
+import ru.curoviyxru.j2vk.api.requests.newsfeed.NewsfeedGetGlobal;
 import ru.curoviyxru.j2vk.api.responses.newsfeed.NewsfeedGetResponse;
 import ru.curoviyxru.phoenix.Localization;
 import ru.curoviyxru.phoenix.ui.AppCanvas;
@@ -18,21 +19,41 @@ import ru.curoviyxru.phoenix.ui.Label;
 import ru.curoviyxru.phoenix.ui.ListItem;
 import ru.curoviyxru.phoenix.ui.PaneItem;
 import ru.curoviyxru.phoenix.ui.PostFooter;
+import ru.curoviyxru.phoenix.ui.PopupButton;
+import ru.curoviyxru.phoenix.ui.SuperString;
+
 
 /**
  *
  * @author curoviyxru, Roman Lahin
  */
 public class NewsfeedContent extends ScrollContent implements PostContent {
+    
+    private boolean global;
 
     public NewsfeedContent() {
         super(Localization.get("title.newsfeed"), true);
+        
+        rightSoft.insert(new PopupButton(Localization.get("action.globalfeed")) {
+            public void actionPerformed() {
+                AppCanvas.instance.closePopup();
+                if (loading) return;
+
+                global = !global;
+                caption = new SuperString(Localization.get(global ? "action.myfeed" : "action.globalfeed"));
+                renderCaption = null;
+                refresh();
+            }
+        }.setIcon("new/newspaper-variant.rle"), 0);
     }
 
     public void process() {
         AppCanvas.instance.setProgress(true);
 
-        final NewsfeedGetResponse rr = (NewsfeedGetResponse) new NewsfeedGet().setCount(5).setStartFrom(next == null ? null : next.toString()).execute();
+        String from = next == null ? null : next.toString();
+        final NewsfeedGetResponse rr = (NewsfeedGetResponse) (global
+                ? new NewsfeedGetGlobal(5, from).execute()
+                : new NewsfeedGet().setCount(5).setStartFrom(from).execute());
         if (rr != null && rr.hasItems()) {
             if (rr.items.length < 5 || rr.next_from == null || (next != null && next.equals(rr.next_from))) {
                 noNext = true;
